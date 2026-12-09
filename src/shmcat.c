@@ -32,8 +32,9 @@ void usage( ) {
 "\n"
 "  You may create the shared memory file with 'cptoshm'.\n"
 "\n"
-"  The program also support the '--version' option to display its version\n"
-"  and the '--verbose' option to display when it is starting.\n"
+"  The program also supports the '--version' (or '-V') option to display\n"
+"  its version and the '--verbose' (or '-v') option to display when it is\n"
+"  starting.\n"
 "\n"
 );
 }
@@ -63,7 +64,7 @@ int main(int argc, char *argv[])
   blen = 8192;
   memname = NULL;
   verbose = 0;
-  while ((optc = getopt_long(argc, argv, "i:b:Vh",
+  while ((optc = getopt_long(argc, argv, "i:b:vVh",
           longoptions, &optind)) != -1) {
       switch (optc) {
       case 'i':

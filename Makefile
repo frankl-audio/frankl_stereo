@@ -23,7 +23,7 @@ ALL: bin tmp bin/volrace bin/bufhrt bin/highrestest \
      bin/writeloop bin/catloop bin/playhrt bin/cptoshm bin/shmcat \
      bin/resample_soxr bin/cat64 bin/shownfinfo bin/music2nf bin/improvedirect \
      bin/resample_soxr_convolve bin/resample_soxr_convolve_play \
-     bin/resample_soxr_convolve_USB
+     bin/resample_soxr_convolve_USB bin/cpflac
 
 bin:
 	mkdir -p bin
@@ -97,6 +97,9 @@ tmp/fftconv.o: src/fftconv.h src/fftconv.c |tmp
 
 tmp/msconv.o: src/msconv.h src/fftconv.h src/msconv.c |tmp
 	$(CC) $(CFLAGS) -c -o tmp/msconv.o src/msconv.c
+
+bin/cpflac: src/version.h src/cpflac.c |bin
+	$(CC) $(CFLAGS) -o bin/cpflac src/cpflac.c
 
 bin/msfir: src/version.h src/msfir.c src/msconv.h tmp/msconv.o tmp/fftconv.o |bin
 	$(CC) $(CFLAGS) -o bin/msfir src/msfir.c tmp/msconv.o tmp/fftconv.o -lfftw3 -lm
